@@ -17,20 +17,26 @@ An Adobe application app language can only be changed by reinstalling the app. I
 **Set Folder Locations**
 ```bash
 prefsFolder="$HOME/Library/Preferences"
-repoFolder="/Volumes/External/Repositories/adobe-settings"
+repoFolder="$PWD"
 
 # deletes an app's settings and links to the ones in this repo
+# (Illustrator keeps its settings one level down, in a language folder)
 linkSettings() {
   src="$repoFolder/${1:?}"
   dst="$prefsFolder/${2:?}"
   if [ ! -d "$src" ]; then echo "MISSING: $src"; return 1; fi
-  rm -rf "$dst" && ln -s "$src" "$dst" && echo "linked: $2"
+  rm -rf "$dst" || return 1
+  if [ -n "$3" ]; then
+    mkdir "$dst" || return 1
+    dst="$dst/$3"
+  fi
+  ln -s "$src" "$dst" && echo "linked: $2"
 }
 ```
 **Illustrator**
 ```bash
-linkSettings "illustrator-31-2027" "Adobe Illustrator 31 Settings"
-linkSettings "illustrator-30-2026" "Adobe Illustrator 30 Settings"
+linkSettings "illustrator-31-2027" "Adobe Illustrator 31 Settings" "en_US"
+linkSettings "illustrator-30-2026" "Adobe Illustrator 30 Settings" "en_US"
 ```
 **Photoshop**
 ```bash
