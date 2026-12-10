@@ -1,55 +1,41 @@
 
 <!-- vim: set foldmethod=marker fmr=###,--- :-->
 
-<h3>Adobe preferences in the cloud</h3>
+<h3>Adobe Preferences</h3>
 
 ### Installation
 
-*system language must be set to **US English** before continuing*
+> set system language to **US English** before continuing
 
-An app's language can be changed in the Creative Cloud app — look for **app defaults**, choose English/North America, then reinstall the apps (it is not necessary to uninstall first).
+An Adobe application app language can only be changed by reinstalling the app. In the Creative Cloud app, look for **app defaults**, choose English/North America. It is not necessary to uninstall first.
 
-- each app should be launched once before continuing
+- each application should be launched
+- quit open applications before continuing
 
 `#/Users/Main/Library/Preferences/Adobe Illustrator\ 30 Settings`
 
-```
-prefsFolder="/Users/Main/Library/Preferences"
+**Set Folder Locations**
+```bash
+prefsFolder="$HOME/Library/Preferences"
 repoFolder="/Volumes/External/Repositories/adobe-settings"
-sudo ls
+
+# deletes an app's settings and links to the ones in this repo
+linkSettings() {
+  src="$repoFolder/${1:?}"
+  dst="$prefsFolder/${2:?}"
+  if [ ! -d "$src" ]; then echo "MISSING: $src"; return 1; fi
+  rm -rf "$dst" && ln -s "$src" "$dst" && echo "linked: $2"
+}
 ```
 **Illustrator**
-```
-
-# Illustrator 30-2026
-sudo rm -rf "$prefsFolder/Adobe Illustrator 30 Settings" 2>/dev/null
-sudo ln -s "$repoFolder/macos/adobe/Adobe Illustrator 30-2026 Settings" "$prefsFolder/Adobe Illustrator 30 Settings"
-
-# Illustrator 30-2026
-sudo rm -rf "$prefsFolder/Adobe Illustrator 30 Settings" 2>/dev/null
-sudo ln -s "$repoFolder/macos/adobe/Adobe Illustrator 30-2026 Settings" "$prefsFolder/Adobe Illustrator 30 Settings"
-
-# Illustrator 29-2025
-sudo rm -rf "$prefsFolder/Adobe Illustrator 29 Settings" 2>/dev/null
-sudo ln -s "$repoFolder/macos/adobe/Adobe Illustrator 29-2025 Settings" "$prefsFolder/Adobe Illustrator 29 Settings"
-
-# Illustrator 28-2024
-sudo rm -rf "$prefsFolder/Adobe Illustrator 28 Settings" 2>/dev/null
-sudo ln -s "$repoFolder/macos/adobe/Adobe Illustrator 28-2024 Settings" "$prefsFolder/Adobe Illustrator 28 Settings"
-
-# Illustrator 27-2023
-sudo rm -rf "$prefsFolder/Adobe Illustrator 27 Settings" 2>/dev/null
-sudo ln -s "$repoFolder/macos/adobe/Adobe Illustrator 27-2023 Settings" "$prefsFolder/Adobe Illustrator 27 Settings"
+```bash
+linkSettings "illustrator-31-2027" "Adobe Illustrator 31 Settings"
+linkSettings "illustrator-30-2026" "Adobe Illustrator 30 Settings"
 ```
 **Photoshop**
-```
-# Photoshop 26-2025
-sudo rm -rf "$prefsFolder/Adobe Photoshop 2025 Settings" 2>/dev/null 2>/dev/null 2>/dev/null
-sudo ln -s "$repoFolder/macos/adobe/Adobe Photoshop 26-2025 Settings" "$prefsFolder/Adobe Photoshop 2025 Settings"
-
-# Photoshop 26-2025
-sudo rm -rf "$prefsFolder/Adobe Photoshop 2025 Settings" 2>/dev/null 2>/dev/null 2>/dev/null
-sudo ln -s "$repoFolder/macos/adobe/Adobe Photoshop 26-2025 Settings" "$prefsFolder/Adobe Photoshop 2025 Settings"
+```bash
+linkSettings "photoshop-28-2027" "Adobe Photoshop 2027 Settings"
+linkSettings "photoshop-27-2026" "Adobe Photoshop 2026 Settings"
 ```
 ---
 
