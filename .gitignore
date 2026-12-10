@@ -25,12 +25,9 @@ RECALL.md
 
 # Photoshop
 
-# !photoshop*/Adobe Photoshop * Prefs.psp
-# !photoshop*/Actions Palette.psp
-# !photoshop*/Brushes.psp
-# !photoshop*/Swatches.psp
-# !photoshop*/WorkSpaces/**
-# !photoshop*/WorkSpaces (Modified)/**
+!*/Adobe Photoshop 2025 Prefs.psp
+!*/Workspace Prefs.psp
+!*/Gradients.psp
 
 #———————————————————————————————————————— never keep these (must stay last)
 
