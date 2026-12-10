@@ -1,0 +1,41 @@
+
+RECALL.md
+
+#———————————————————————————————————————— ignore everything in the subfolders
+
+# every file and folder inside a subfolder
+*/**
+
+# let git walk into the folders, or it would never see the files listed below
+!*/**/
+
+#———————————————————————————————————————— files to keep
+#
+#  - start each line with ! (it means "don't ignore this after all")
+#  - * stands for anything within one folder name: illustrator*/ covers every version
+#  - end with /** to keep a whole folder
+#  - comments need a line of their own
+#  - remove the "# " from a line below to activate it
+
+# Illustrator
+
+# !illustrator*/en_US/Adobe Illustrator Prefs
+# !illustrator*/en_US/AI Color Settings
+# !illustrator*/en_US/*.kys
+# !illustrator*/en_US/Svija Actions.aia
+# !illustrator*/en_US/Tools/Tools Panel Presets
+# !illustrator*/en_US/Workspaces/**
+# !illustrator*/en_US/Modified Workspaces/**
+
+# Photoshop
+
+# !photoshop*/Adobe Photoshop * Prefs.psp
+# !photoshop*/Actions Palette.psp
+# !photoshop*/Brushes.psp
+# !photoshop*/Swatches.psp
+# !photoshop*/WorkSpaces/**
+# !photoshop*/WorkSpaces (Modified)/**
+
+#———————————————————————————————————————— never keep these (must stay last)
+
+.DS_Store
