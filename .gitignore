@@ -19,13 +19,9 @@ RECALL.md
 
 # Illustrator
 
-# !illustrator*/en_US/Adobe Illustrator Prefs
-# !illustrator*/en_US/AI Color Settings
-# !illustrator*/en_US/*.kys
-# !illustrator*/en_US/Svija Actions.aia
-# !illustrator*/en_US/Tools/Tools Panel Presets
-# !illustrator*/en_US/Workspaces/**
-# !illustrator*/en_US/Modified Workspaces/**
+!*/Adobe Illustrator Cloud Prefs
+!*/Adobe Illustrator Prefs
+!*/Illustrator Condensed.kys
 
 # Photoshop
 
